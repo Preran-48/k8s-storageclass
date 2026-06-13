@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: nginx-sc-pod
+
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+
+    volumeMounts:
+    - mountPath: /usr/share/nginx/html
+      name: app-storage
+
+  volumes:
+  - name: app-storage
+    persistentVolumeClaim:
+      claimName: my-pvc
+
+
+# Apply:
+# kubectl apply -f pod.yml
+
+# Test Storage
+
+# Create a file:
+
+# kubectl exec -it nginx-pod -- sh
+# echo "StorageClass Demo" > /usr/share/nginx/html/index.html
+# exit
+
+# Delete Pod:
+
+# kubectl delete pod nginx-pod
+
+# Recreate:
+
+# kubectl apply -f pod.yml
+
+# Check file:
+
+# kubectl exec -it nginx-pod -- cat /usr/share/nginx/html/index.html
+
+# Output:
+
+# StorageClass Demo
+
+# Data persists because storage is outside the Pod.
+
+# Verification Commands
+# StorageClass
+# kubectl get storageclass
+
+# PVC
+# kubectl get pvc
+
+# PV
+# kubectl get pv
+
+# Pod
+# kubectl get pods
+
+# Detailed PVC Information
+# kubectl describe pvc my-pvc
+
+# Detailed PV Information
+# kubectl describe pv
